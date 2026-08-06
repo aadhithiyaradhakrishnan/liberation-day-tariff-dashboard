@@ -1,4 +1,4 @@
-# Liberation Day Tariffs: Python Replication & Sector Analysis
+# Liberation Day Tariffs: Replication, Sector Analysis & Interactive Dashboard
 
 **Python replication and extension of "Making America Great Again? The Economic Impacts of Liberation Day Tariffs"**
 
@@ -8,43 +8,102 @@ By Ignatenko, Macedoni, Lashkaripour, and Simonovska (2025)
 
 ## Overview
 
-This repository provides:
+This repository provides three layers, built on top of each other:
 
-1. **Phase 1 -- GE Model Replication**: A complete Python translation of the MATLAB general equilibrium trade model from Ignatenko et al. (2025). 194 countries, K=4 sectors, solved via Levenberg-Marquardt. 6 of 8 applicable tables match MATLAB exactly; 2 have documented minor differences.
+1. **Phase 1 — GE Model Replication**: A complete Python translation of the MATLAB general equilibrium trade model from Ignatenko et al. (2025). 194 countries, K=4 sectors, solved via Levenberg-Marquardt. Exact match on Tables 1–3, 4, 8, 9; Table 10 exact for Dekle-style cases (documented solver limitation for Ossa zero-deficit cases); Table 11 within 0.2pp.
 
-2. **Phase 2 -- Sector-Specific Extension**: Three original analysis modules that decompose aggregate GE results into sector-level impacts using 6 additional datasets (OECD ICIO, HTS8 tariffs, pharma bilateral trade, Cavallo price indices, retail product prices, BEA NAICS gross output) not used in the original paper.
+2. **Phase 2 — Sector-Specific Extension**: Three original analysis modules (pharmaceuticals, retail/consumer prices, manufacturing) that decompose the aggregate GE result into sector- and household-level impacts, using additional real-world datasets the original paper didn't use.
+
+3. **Phase 3 — Interactive Dashboard & MCP Server**: A Streamlit dashboard (6 tabs) with an AI chat tab backed by a custom MCP (Model Context Protocol) server, so both humans and AI agents can query the results.
+
+```
+Academic paper (MATLAB/Stata, 2025)
+        │
+        ▼
+Python replication of the GE model  ──────────────►  Sector deep-dive analyses
+        │                                              (pharma, retail, manufacturing)
+        ▼                                                       │
+Output tables/figures/npz  ◄─────────────────────────────────────┘
+        │
+        ▼
+┌─────────────────────────────┬──────────────────────────────┐
+│   Streamlit Dashboard        │      MCP Server              │
+│   (dashboard/app.py)         │      (mcp_server/server.py)  │
+│   6 tabs, Plotly charts      │      8 tools, stdio protocol │
+└─────────────────────────────┴──────────────────────────────┘
+```
 
 ---
 
 ## Key Results
 
-### GE Model (Phase 1) -- matches Ignatenko et al. Table 4
+### GE Model (Phase 1) — matches Ignatenko et al. Table 4
 
 | Scenario | US Welfare | US CPI | Imports/GDP |
 |---|---|---|---|
 | USTR Liberation Day, no retaliation | +0.60% | +7.09% | -22.6% |
 | Full reciprocal retaliation | -1.02% | +4.38% | -30.1% |
 
-### Sector Decomposition (Phase 2) -- original contribution
+### Sector Decomposition (Phase 2) — original contribution
 
-**Manufacturing (96% of CPI impact)**
-- Trade-weighted avg tariff: 27.0% | Import penetration: 32.3%
-- Manufacturing CPI contribution: +6.79pp of the +7.09% total
-- OECD ICIO IO multiplier: 1.094x (intermediate import share: 16.8%)
-- NAICS breakdown: 235 sub-sectors; top 5 account for 70% of $6.32T manufacturing GO
+**Manufacturing (~96% of CPI impact)**
+- Manufacturing gross output: $6.32T (2021)
+- Manufacturing CPI contribution: ≈+6.8–7.1pp of the ~+7.1% total
+- IO multiplier effects amplify intermediate-import tariffs through supply chains
+- 417 NAICS4 sectors covered (BEA gross output + BLS PPI)
 
 **Pharmaceuticals (supply chain analysis)**
-- 132-country actual bilateral trade weights (not hardcoded estimates)
-- Trade-weighted effective tariff: 19.90%
-- Top suppliers: Spain 10.9%, Germany 9.1%, Canada 8.8%, Japan 8.5%
-- HHI: 580 pre-tariff -> 591 post-tariff (+11) -- competitive supply base
-- Pharma CPI contribution: +0.50pp
+- **Data source: `data/Pharma1.xlsx`** — USITC DataWeb import data, HTS codes 3002/3003/3004 (the authoritative pharma source for this project)
+- 2024 US pharma imports: $210.8B; trade-weighted Liberation Day tariff: 21.28%
+- Ireland is the top single supplier (~20% share, 10% tariff); supply base is highly concentrated (HHI > 2500)
+- Modeled drug-price pressure: +2.47% to +10.34% depending on pass-through route
+- Implied import volume response ≈ -40% at elasticity 2.3
+- Burden is regressive — poorest income quintile bears ~7× the cost (as % of income) of the richest
 
 **Retail / Consumer Goods (distributional incidence)**
-- Tariff burden is regressive: Q1 (poorest) = 8.40%, Q5 (richest) = 5.94%
+- Tariff burden is regressive: Q1 (poorest) = 8.40% of budget, Q5 (richest) = 5.94%
 - Regressivity ratio: 1.41x (poorest pay 41% more as share of budget)
-- GE adjustment factor: 0.52x (GE dampening vs naive first-order estimate)
-- Cavallo daily price data: +0.10% US price change at 90 days post-Liberation Day
+- GE dampening factor ≈ 0.52x (actual modeled impact is roughly half the naive first-order pass-through estimate)
+- Cavallo daily price data shows US prices rising faster than Canada/Mexico post-Liberation Day
+- Cross-checked against official BLS CPI data through May 2026 ("did the model's prediction actually happen?")
+
+---
+
+## The Dashboard (`dashboard/app.py`)
+
+Streamlit + Plotly, dark theme, **6 tabs**:
+
+| Tab | Content |
+|---|---|
+| Macro Overview | World welfare choropleth, country winners/losers, scenario comparison KPIs, bilateral-trade-matrix analysis |
+| Pharma Supply Chain | Import trends 2018–2025, supplier dependence & HHI, sourcing-shift simulation, quintile burden |
+| Retail & Consumer Prices | Cavallo price indices, official BLS CPI through May 2026, category price increases, quintile burden |
+| Manufacturing Exposure | NAICS gross output, tariff shocks by sector, PPI trends, measured-data-first "reality check" vs. model prediction |
+| MCP Analyst | Claude chat where every tool call goes over the live MCP protocol (subprocess, stdio) |
+| Build Your Scenario | Full GE simulation engine — set custom tariff rates and re-solve the model live |
+
+Design system: background `#0f1117`, accent blue `#2563eb`, positive `#22d3a0`, negative `#f87171`, warning `#fbbf24`, font Inter.
+
+## The MCP Server (`mcp_server/server.py`)
+
+FastMCP server, stdio transport, spawned as a subprocess by the dashboard (or connectable from any MCP client, e.g. Claude Desktop). Exposes **8 tools**:
+
+| Tool | Purpose |
+|---|---|
+| `get_welfare_results` | GE welfare/CPI/trade results by country + scenario |
+| `get_scenario_comparison` | Pivot welfare across multiple countries × scenarios |
+| `get_pharma_supplier_risk` | Pharma supplier HHI concentration and risk tiers |
+| `get_quintile_burden` | Regressive tariff incidence by income quintile |
+| `get_manufacturing_shock` | Sector tariff shocks and gross output by NAICS |
+| `get_manufacturing_reality` | Measured post-tariff manufacturing data vs. model prediction |
+| `get_retail_price_reality` | Measured BLS CPI series vs. model-predicted retail price impact |
+| `run_tariff_scenario` | Live partial-equilibrium welfare approximation for custom tariff rates |
+
+Every tool returns `{data: {...}, chart_spec: {...}}` so both the dashboard and any external MCP client render a chart, not just numbers. Run standalone:
+
+```bash
+python -m mcp_server.server
+```
 
 ---
 
@@ -54,31 +113,35 @@ This repository provides:
 
 ```
 Python 3.10+
-numpy, scipy, pandas, matplotlib, openpyxl
+numpy, scipy, pandas, plotly, streamlit, openpyxl, anthropic, fastmcp, mcp, huggingface_hub
 ```
 
 ### Installation
 
 ```bash
-git clone https://github.com/JoeLoera/liberation-day-replication.git
-cd liberation-day-replication
-pip install -r code_python/requirements.txt
+git clone https://github.com/aadhithiyaradhakrishnan/liberation-day-tariff-dashboard.git
+cd liberation-day-tariff-dashboard
+pip install -r requirements.txt
 ```
 
 ### Running
 
 ```bash
-# Run everything (Phase 1 GE model + Phase 2 sector analyses)
+# Run the full Phase 1 + Phase 2 pipeline (GE model + sector analyses)
 python run_all_python.py
 
-# Or run Phase 2 sector analyses only (requires Phase 1 .npz files)
-cd code_python/analysis
-python run_sector_analyses.py
+# Launch the dashboard
+streamlit run dashboard/app.py
+
+# Run the MCP server standalone (e.g. to connect from Claude Desktop)
+python -m mcp_server.server
 ```
 
+`.streamlit/secrets.toml` needs `ANTHROPIC_API_KEY = "sk-ant-..."` for the MCP Analyst chat tab to work.
+
 Phase 2 requires these prerequisite files in `python_output/` (generated by Phase 1):
-- `baseline_results.npz` -- single-sector GE (194 countries, 9 scenarios)
-- `multisector_io_results.npz` -- multi-sector IO-adjusted GE (181 countries, 2 scenarios)
+- `baseline_results.npz` — single-sector GE (194 countries, 9 scenarios)
+- `multisector_io_results.npz` — multi-sector IO-adjusted GE (181 countries, 2 scenarios)
 
 ### Running Individual Components
 
@@ -123,7 +186,7 @@ All results are generated in `python_output/`:
 | `Table_S1b_manufacturing_naics.tex` | Top 12 NAICS sub-sectors by gross output |
 | `Table_S2_manufacturing_optimal.tex` | Alternative tariff scenario comparison |
 | `Table_S3_pharma_price.tex` | Pharma price and import volume impacts |
-| `Table_S4_pharma_suppliers.tex` | 132-country supplier shares and HHI |
+| `Table_S4_pharma_suppliers.tex` | Supplier shares and HHI (from Pharma1.xlsx) |
 | `Table_S5_retail_passthrough.tex` | Sector CPI pass-through decomposition |
 | `Table_S6_retail_incidence.tex` | Income quintile distributional incidence |
 | `fig_manufacturing_*.png` | Tariff exposure, scenarios, HTS8 comparison, NAICS breakdown |
@@ -169,24 +232,27 @@ All results are generated in `python_output/`:
 ### Team-sourced data (`data/`)
 - **OECD ICIO 2022**: Inter-country IO tables (81 countries x 50 sectors, pre-processed to `io_coeff_matrix.npy`)
 - **US HTS8 Tariff Schedule 2025**: 13,100 product lines (`us_tariff_schedule_2025_hts8.csv`)
-- **Pharma bilateral trade**: 132 countries, 2024 flows (`pharma_bilateral_trade.xlsx`)
-- **Cavallo daily price indices**: Oct 2024-Feb 2026, 498 observations (`daily_price_indices_cavallo_etal.csv`)
+- **Pharma imports (USITC DataWeb)**: HTS 3002/3003/3004, 2018–2025 (`Pharma1.xlsx`) — this is the authoritative pharma source for this project. A separate `pharma_bilateral_trade.xlsx` (UN Comtrade) file exists in the repo but is **not** used.
+- **Cavallo daily price indices**: US/Canada/Mexico/China (`daily_price_indices_cavallo_etal.csv`)
 - **Retail product prices**: 999 products, 5 categories (`retail_prices_illustrative.csv`)
 - **BEA Gross Output by NAICS**: 417 NAICS4 sectors, 2016-2021 (`D_GO_by_NAICS.xlsx`)
 - **BLS PPI/MPI**: 10 NAICS4 sectors, 2012-2018 (`D_price_indices.xlsx`)
+- **Official BLS CPI**: through May 2026, used as a "did the model's prediction happen?" reality check
 
-### Large files (not in repo -- see `DATA_README.md`)
-- Sectoral tariffs data (5.2 GB)
-- BACI trade data (348 MB)
+### Large files (not in repo — see `DATA_README.md`)
+`data/` is ~9GB total. Large files (sectoral tariffs 5.2GB, BACI trade data 348MB) aren't checked into git; they're either regenerated or auto-downloaded from Hugging Face Hub at runtime (`download_data.py`).
 
 ---
 
 ## Repository Structure
 
 ```
-liberation-day-replication/
+liberation-day-tariff-dashboard/
 |-- README.md
+|-- PROJECT_DOCUMENTATION.md           # Full narrative writeup of the project
 |-- run_all_python.py                  # Single entry point: Phase 1 + Phase 2
+|-- run_all_matlab.m                   # Original MATLAB replication target
+|-- run_all_stata.do                   # Original Stata replication target
 |
 |-- code_python/
 |   |-- analysis/
@@ -197,35 +263,38 @@ liberation-day-replication/
 |   |   |-- sub_multisector_io.py       # Multi-sector IO (Table 4)
 |   |   |-- generate_table_4.py        # Table 4 generator
 |   |   |-- generate_table_11.py       # Table 11 generator
-|   |   |-- run_sector_analyses.py     # Phase 2 orchestrator
 |   |   |-- sector_manufacturing.py    # Manufacturing + NAICS analysis
 |   |   |-- sector_pharma.py           # Pharmaceutical supply chain
 |   |   |-- sector_retail.py           # Retail distributional incidence
-|   |   `-- print_tables_baseline.py   # LaTeX table formatter
+|   |   `-- retail_consumer_deep_analysis.py
 |   |-- utils/
 |   |   |-- data_utils.py              # Shared data loading (ICIO, pharma, Cavallo, HTS8)
-|   |   `-- solver_utils.py            # Equilibrium solver helpers
+|   |   `-- solver_utils.py            # GE solver core
 |   `-- requirements.txt
 |
+|-- dashboard/
+|   |-- app.py                        # 6-tab Streamlit dashboard
+|   `-- compute_15pct_scenario.py     # Live GE re-solve for custom scenario tab
+|
+|-- mcp_server/
+|   `-- server.py                     # FastMCP server, 8 tools, stdio transport
+|
 |-- capstone_report/
-|   `-- capstone_report.tex            # Full LaTeX capstone report
+|   `-- capstone_report.tex           # Full LaTeX capstone report
 |
 |-- data/
-|   |-- base_data/                     # Tariffs, country labels
-|   |-- ITPDS/                         # Trade and production database
-|   |-- OECD_ICIO_SML_2016_2022/       # OECD ICIO annual tables
-|   |-- processed/icio_2022/           # Pre-processed IO matrices
-|   |-- processed/shocks/              # HTS8-derived tariff shocks
+|   |-- base_data/                    # Tariffs, country labels
+|   |-- ITPDS/                        # Trade and production database
+|   |-- OECD_ICIO_SML_2016_2022/      # OECD ICIO annual tables
+|   |-- processed/icio_2022/          # Pre-processed IO matrices
+|   |-- processed/shocks/             # HTS8-derived tariff shocks
 |   |-- code_and_release_data/301 model/  # BEA NAICS + BLS PPI data
-|   |-- pharma_bilateral_trade.xlsx
+|   |-- Pharma1.xlsx                  # Authoritative pharma source (USITC)
 |   |-- daily_price_indices_cavallo_etal.csv
 |   |-- retail_prices_illustrative.csv
 |   `-- us_tariff_schedule_2025_hts8.csv
 |
-`-- python_output/                     # All generated outputs
-    |-- Table_*.tex                    # LaTeX tables (15 total)
-    |-- fig_*.png                      # Figures (11 total)
-    `-- *_results.npz                  # Compressed results (8 total)
+`-- python_output/                    # All generated outputs (tables, figures, npz caches)
 ```
 
 ---
@@ -246,6 +315,14 @@ liberation-day-replication/
 
 ---
 
+## Known Limitations
+
+- Table 10 (Ossa zero-deficit framework) doesn't fully replicate in SciPy for 2 of 4 cases — a solver-precision issue, not a modeling error.
+- `.streamlit/secrets.toml` (holds the Anthropic API key) is gitignored — anyone running this fresh needs to supply their own key.
+- Several loose root-level files (presentation-build scripts, `tmp/`, `node_modules/`) are working artifacts from building presentation materials, not part of the core pipeline.
+
+---
+
 ## References
 
 1. Ignatenko, A., Macedoni, L., Lashkaripour, A., & Simonovska, I. (2025). *Making America Great Again? The Economic Impacts of Liberation Day Tariffs.* Working paper.
@@ -257,4 +334,4 @@ liberation-day-replication/
 
 ---
 
-**Capstone Project -- Joel Loera | April 2026**
+*Capstone project, built on top of Ignatenko, Macedoni, Lashkaripour & Simonovska (2025).*
