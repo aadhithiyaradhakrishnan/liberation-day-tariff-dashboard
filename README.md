@@ -334,4 +334,4 @@ liberation-day-tariff-dashboard/
 
 ---
 
-*Capstone project, built on top of Ignatenko, Macedoni, Lashkaripour & Simonovska (2025).*
+**Capstone Project -- Aadhithiya Radhakrishnan | April 2026**
