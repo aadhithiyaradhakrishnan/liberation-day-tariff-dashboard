@@ -257,4 +257,4 @@ liberation-day-replication/
 
 ---
 
-**Capstone Project -- Joel Loera | April 2026**
+**Capstone Project -- Aadhithiya Radhakrishnan  | April 2026**
