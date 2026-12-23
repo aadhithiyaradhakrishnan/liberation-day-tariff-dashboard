@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "4673d7ffa6c5432fb61a",
+  "position": {
+    "x": 660,
+    "y": 40,
+    "z": 0,
+    "height": 320,
+    "width": 580,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PharmaSupplyChainRisk"
+                    }
+                  },
+                  "Property": "country"
+                }
+              },
+              "queryRef": "PharmaSupplyChainRisk.country",
+              "nativeQueryRef": "country"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PharmaSupplyChainRisk"
+                    }
+                  },
+                  "Property": "tariff_pct"
+                }
+              },
+              "queryRef": "PharmaSupplyChainRisk.tariff_pct",
+              "nativeQueryRef": "tariff_pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PharmaSupplyChainRisk"
+                    }
+                  },
+                  "Property": "post_tariff_share_pct"
+                }
+              },
+              "queryRef": "PharmaSupplyChainRisk.post_tariff_share_pct",
+              "nativeQueryRef": "post_tariff_share_pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PharmaSupplyChainRisk"
+                    }
+                  },
+                  "Property": "risk_tier"
+                }
+              },
+              "queryRef": "PharmaSupplyChainRisk.risk_tier",
+              "nativeQueryRef": "risk_tier"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Supply Chain Risk (Top 15 Suppliers)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

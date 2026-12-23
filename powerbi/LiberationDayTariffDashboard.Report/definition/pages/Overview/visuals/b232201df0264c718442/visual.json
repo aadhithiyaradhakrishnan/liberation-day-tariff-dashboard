@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "b232201df0264c718442",
+  "position": {
+    "x": 40,
+    "y": 210,
+    "z": 0,
+    "height": 460,
+    "width": 1200,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ScenarioSummary"
+                    }
+                  },
+                  "Property": "scenario"
+                }
+              },
+              "queryRef": "ScenarioSummary.scenario",
+              "nativeQueryRef": "scenario",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ScenarioSummary"
+                        }
+                      },
+                      "Property": "us_welfare_pct"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ScenarioSummary.us_welfare_pct)",
+              "nativeQueryRef": "Sum of us_welfare_pct"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'US Welfare % by Scenario'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

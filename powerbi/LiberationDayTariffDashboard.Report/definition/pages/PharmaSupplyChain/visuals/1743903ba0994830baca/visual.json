@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "1743903ba0994830baca",
+  "position": {
+    "x": 660,
+    "y": 380,
+    "z": 0,
+    "height": 300,
+    "width": 580,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PharmaTopSuppliers"
+                    }
+                  },
+                  "Property": "country"
+                }
+              },
+              "queryRef": "PharmaTopSuppliers.country",
+              "nativeQueryRef": "country"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PharmaTopSuppliers"
+                    }
+                  },
+                  "Property": "imports_2025_bn"
+                }
+              },
+              "queryRef": "PharmaTopSuppliers.imports_2025_bn",
+              "nativeQueryRef": "imports_2025_bn"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PharmaTopSuppliers"
+                    }
+                  },
+                  "Property": "share_2025_pct"
+                }
+              },
+              "queryRef": "PharmaTopSuppliers.share_2025_pct",
+              "nativeQueryRef": "share_2025_pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PharmaTopSuppliers"
+                    }
+                  },
+                  "Property": "cumulative_share_pct"
+                }
+              },
+              "queryRef": "PharmaTopSuppliers.cumulative_share_pct",
+              "nativeQueryRef": "cumulative_share_pct"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top Pharma Import Dependence (2025)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

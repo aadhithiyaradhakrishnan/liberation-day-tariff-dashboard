@@ -1,0 +1,89 @@
+table PharmaCountryExposure
+	lineageTag: 8ced2de1-ac2b-4825-9cfa-1a980a6c1fd4
+
+	column rank
+		dataType: int64
+		lineageTag: 6991f47f-01db-4a2f-87f0-32dadfebfb15
+		summarizeBy: none
+		sourceColumn: rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 4be21a65-b817-45a3-bfe3-62deae5a967f
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso3
+		dataType: string
+		lineageTag: 270ba163-6c58-45e9-8037-cb2c012ac840
+		summarizeBy: none
+		sourceColumn: iso3
+
+		annotation SummarizationSetBy = Automatic
+
+	column import_value_usd
+		dataType: double
+		lineageTag: 9d38c32c-6194-42bf-bb56-93df8a98be65
+		summarizeBy: none
+		sourceColumn: import_value_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column import_share_pct
+		dataType: double
+		lineageTag: 0482e656-ee83-4a7d-bc70-6128a4e04303
+		summarizeBy: none
+		sourceColumn: import_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tariff_pct
+		dataType: double
+		lineageTag: 74c1cc85-d6d7-48f7-8354-835d77ecafc8
+		summarizeBy: none
+		sourceColumn: tariff_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column post_tariff_share_pct
+		dataType: double
+		lineageTag: 5ba0d72e-3d45-4ebb-bacc-b4de5a728e5a
+		summarizeBy: none
+		sourceColumn: post_tariff_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delta_share_pp
+		dataType: double
+		lineageTag: 9c9689a3-3b5a-4d29-b1fe-35c043b78719
+		summarizeBy: none
+		sourceColumn: delta_share_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition PharmaCountryExposure = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\pharma1_country_exposure_2024.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"rank", Int64.Type}, {"country", type text}, {"iso3", type text}, {"import_value_usd", type number}, {"import_share_pct", type number}, {"tariff_pct", type number}, {"post_tariff_share_pct", type number}, {"delta_share_pp", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder","WelfareResults","ScenarioSummary","SectorSummary","RetailQuintileBurden","PharmaCountryExposure","PharmaTopSuppliers","PharmaConsumerBurden","PharmaSupplyChainRisk"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table WelfareResults
+ref table ScenarioSummary
+ref table SectorSummary
+ref table RetailQuintileBurden
+ref table PharmaCountryExposure
+ref table PharmaTopSuppliers
+ref table PharmaConsumerBurden
+ref table PharmaSupplyChainRisk
+
+ref cultureInfo en-US
+

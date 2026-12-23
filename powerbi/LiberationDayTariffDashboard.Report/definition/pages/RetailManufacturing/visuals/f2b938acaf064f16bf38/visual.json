@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "f2b938acaf064f16bf38",
+  "position": {
+    "x": 40,
+    "y": 40,
+    "z": 0,
+    "height": 640,
+    "width": 580,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RetailQuintileBurden"
+                    }
+                  },
+                  "Property": "quintile"
+                }
+              },
+              "queryRef": "RetailQuintileBurden.quintile",
+              "nativeQueryRef": "quintile",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "RetailQuintileBurden"
+                        }
+                      },
+                      "Property": "burden_pct_budget_noretal"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(RetailQuintileBurden.burden_pct_budget_noretal)",
+              "nativeQueryRef": "Sum of burden_pct_budget_noretal"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Retail Tariff Burden by Income Quintile (No Retaliation)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "LiberationDayTariffDashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "df10d9b9-f6b2-49f1-8c97-53b5526f4c96"
+  }
+}

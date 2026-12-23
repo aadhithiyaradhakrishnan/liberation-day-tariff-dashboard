@@ -84,6 +84,34 @@ Streamlit + Plotly, dark theme, **6 tabs**:
 
 Design system: background `#0f1117`, accent blue `#2563eb`, positive `#22d3a0`, negative `#f87171`, warning `#fbbf24`, font Inter.
 
+## Excel Workbook (`excel/`)
+
+[`Liberation_Day_Tariff_Workbook.xlsx`](excel/Liberation_Day_Tariff_Workbook.xlsx) puts the model results and the measured data in one 14-tab workbook, built with Power Query, PivotTables, XLOOKUP and live formulas.
+
+| Summary | Scenario Explorer |
+|---|---|
+| ![Workbook summary tab](excel/screenshots/summary.png) | ![Scenario Explorer tab](excel/screenshots/scenario_explorer.png) |
+| **Tariff What-If** | **Predicted vs Actual** |
+| ![Tariff What-If tab](excel/screenshots/tariff_what_if.png) | ![Predicted vs Actual tab](excel/screenshots/predicted_vs_actual.png) |
+
+`excel/build_workbook.py` rebuilds the workbook from the project data (Windows with Excel 365 and `pywin32`).
+
+## Power BI Dashboard (`powerbi/`)
+
+A 4-page Power BI report covering seven tariff scenarios. Values are model estimates in percent unless labeled otherwise. The country page leaves out results flagged as unreliable (welfare change above 20% in any scenario of that model).
+
+| Overview | Country Impact |
+|---|---|
+| ![Overview page](powerbi/screenshots/overview.png) | ![Country impact page](powerbi/screenshots/country_impact.png) |
+| **Pharma Supply Chain** | **Retail & Manufacturing** |
+| ![Pharma page](powerbi/screenshots/pharma.png) | ![Retail and manufacturing page](powerbi/screenshots/retail_manufacturing.png) |
+
+To open it:
+
+1. Open `powerbi/LiberationDayTariffDashboard.pbip` in Power BI Desktop.
+2. Go to **Transform data > Edit parameters** and set `DataFolder` to the full path of `powerbi/data` on your computer.
+3. Click **Refresh**.
+
 ## The MCP Server (`mcp_server/server.py`)
 
 FastMCP server, stdio transport, spawned as a subprocess by the dashboard (or connectable from any MCP client, e.g. Claude Desktop). Exposes **8 tools**:

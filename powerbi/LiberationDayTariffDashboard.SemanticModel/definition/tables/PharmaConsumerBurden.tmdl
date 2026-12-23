@@ -1,0 +1,53 @@
+table PharmaConsumerBurden
+	lineageTag: 0fa1a330-f338-4b0c-89dc-0f8dad8176c7
+
+	column group
+		dataType: string
+		lineageTag: e84a425b-68d0-494c-9a31-981e533b917c
+		summarizeBy: none
+		sourceColumn: group
+
+		annotation SummarizationSetBy = Automatic
+
+	column annual_drug_spending_usd
+		dataType: double
+		lineageTag: 58c308ef-e41a-410c-b47c-ff455f914040
+		summarizeBy: none
+		sourceColumn: annual_drug_spending_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column extra_cost_from_tariffs_usd
+		dataType: double
+		lineageTag: 938fe22d-f678-4d11-8f21-952b43688066
+		summarizeBy: none
+		sourceColumn: extra_cost_from_tariffs_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column burden_pct_income
+		dataType: double
+		lineageTag: 5ea491a4-19e7-4514-a4df-0a4f633c08ba
+		summarizeBy: none
+		sourceColumn: burden_pct_income
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition PharmaConsumerBurden = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\pharma1_objective3_consumer_burden_2025.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"group", type text}, {"annual_drug_spending_usd", type number}, {"extra_cost_from_tariffs_usd", type number}, {"burden_pct_income", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
