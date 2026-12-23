@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "4abb3358089b436b86c3",
+  "position": {
+    "x": 40,
+    "y": 380,
+    "z": 0,
+    "height": 300,
+    "width": 580,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PharmaConsumerBurden"
+                    }
+                  },
+                  "Property": "group"
+                }
+              },
+              "queryRef": "PharmaConsumerBurden.group",
+              "nativeQueryRef": "group",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PharmaConsumerBurden"
+                        }
+                      },
+                      "Property": "burden_pct_income"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(PharmaConsumerBurden.burden_pct_income)",
+              "nativeQueryRef": "Sum of burden_pct_income"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Consumer Drug-Cost Burden by Income Quintile'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

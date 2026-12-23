@@ -1,0 +1,43 @@
+table RetailQuintileBurden
+	lineageTag: fbfb5274-2a17-45ae-ba67-2697ad9ab062
+
+	column quintile
+		dataType: string
+		lineageTag: b9de892e-7720-45b4-9516-a5933bfab46c
+		summarizeBy: none
+		sourceColumn: quintile
+
+		annotation SummarizationSetBy = Automatic
+
+	column burden_pct_budget_noretal
+		dataType: double
+		lineageTag: 4d5403ab-800d-4514-9d14-7513620a8adb
+		summarizeBy: none
+		sourceColumn: burden_pct_budget_noretal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column burden_pct_budget_retal
+		dataType: double
+		lineageTag: 78625b83-d150-46e6-a61f-d323878af97e
+		summarizeBy: none
+		sourceColumn: burden_pct_budget_retal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition RetailQuintileBurden = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\retail_quintile_burden.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"quintile", type text}, {"burden_pct_budget_noretal", type number}, {"burden_pct_budget_retal", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

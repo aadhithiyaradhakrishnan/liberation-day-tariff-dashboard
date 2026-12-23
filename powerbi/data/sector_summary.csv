@@ -1,0 +1,22 @@
+sector,metric,value
+Manufacturing,Trade-weighted avg tariff (%),27.004519292133462
+Manufacturing,Import penetration (%),32.32115412428701
+Manufacturing,CPI contribution (pp),6.794717852977036
+Manufacturing,IO multiplier,1.093824869105425
+Manufacturing,Total gross output ($T),6.3187299999999995
+Manufacturing,NAICS sectors covered,235.0
+Pharma,Trade-weighted effective tariff (%),19.898630420820098
+Pharma,IO multiplier,1.0672519663746884
+Pharma,"Price pressure, no retaliation (%)",0.49498176099023017
+Pharma,"Price pressure, with retaliation (%)",0.49498176099023017
+Pharma,"Import volume change, no retal (%)",-38.171286700485055
+Pharma,HHI pre-tariff,580.4465293003747
+Pharma,HHI post-tariff,591.2970863773505
+Pharma,Number of suppliers,132.0
+Retail,"GE CPI, no retaliation (%)",7.091571465048907
+Retail,"GE CPI, with retaliation (%)",4.375585695285866
+Retail,First-order (naive) CPI (%),13.55175832068126
+Retail,GE dampening factor,0.5232953021473605
+Retail,Regressivity ratio (Q1/Q5),1.413793103448276
+Retail,"Cavallo US price chg, 90d (%)",0.10315306453509976
+Retail,"Cavallo China price chg, 90d (%)",1.406379422954207

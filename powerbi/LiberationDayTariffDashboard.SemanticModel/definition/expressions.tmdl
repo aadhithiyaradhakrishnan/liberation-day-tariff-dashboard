@@ -1,0 +1,5 @@
+expression DataFolder = "C:\liberation-day-tariff-dashboard\powerbi\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6f0c2f0e-52c1-4d2a-9d3e-7b8a51c0d1aa
+
+	annotation PBI_ResultType = Text
+

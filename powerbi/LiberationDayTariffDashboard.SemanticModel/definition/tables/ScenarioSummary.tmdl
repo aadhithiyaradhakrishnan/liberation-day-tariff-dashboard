@@ -1,0 +1,105 @@
+table ScenarioSummary
+	lineageTag: 828398b5-884a-45b2-8965-e730c2ad968e
+
+	measure USWelfareNoRetal =
+			CALCULATE (
+			    SUM ( ScenarioSummary[us_welfare_pct] ),
+			    ScenarioSummary[scenario] = "USTR + No Retaliation"
+			)
+		formatString: 0.00
+		lineageTag: 2ce8ae75-e969-4533-80e0-c9a89e3d203c
+
+	measure USCPINoRetal =
+			CALCULATE (
+			    SUM ( ScenarioSummary[us_cpi_pct] ),
+			    ScenarioSummary[scenario] = "USTR + No Retaliation"
+			)
+		formatString: 0.00
+		lineageTag: a118c645-0f4e-4391-a27e-c7670b9106ce
+
+	measure USImportsGDPNoRetal =
+			CALCULATE (
+			    SUM ( ScenarioSummary[us_imports_gdp_pct] ),
+			    ScenarioSummary[scenario] = "USTR + No Retaliation"
+			)
+		formatString: 0.00
+		lineageTag: b7b14d7f-1b26-4033-887a-12c9cb0a4139
+
+	column scenario
+		dataType: string
+		lineageTag: c28548db-7e1a-4390-9aa7-e78e0d5d24fc
+		summarizeBy: none
+		sourceColumn: scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column model
+		dataType: string
+		lineageTag: 73adc6bf-76a9-44d4-b400-65aa985f2412
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column us_welfare_pct
+		dataType: double
+		lineageTag: 2c9f6aa9-a395-48ad-878c-777526f5134a
+		summarizeBy: none
+		sourceColumn: us_welfare_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column us_cpi_pct
+		dataType: double
+		lineageTag: 281f6a56-a473-47db-a8e9-ba671e2755a8
+		summarizeBy: none
+		sourceColumn: us_cpi_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column us_imports_gdp_pct
+		dataType: double
+		lineageTag: faf15d7f-da15-4146-8997-e32ec035d1c2
+		summarizeBy: none
+		sourceColumn: us_imports_gdp_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column us_employment_pct
+		dataType: double
+		lineageTag: a0c67c0b-b57d-4407-9ac1-fd4000543490
+		summarizeBy: none
+		sourceColumn: us_employment_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column us_revenue_gdp_pct
+		dataType: double
+		lineageTag: b0985f5d-9804-4969-8472-9439b06655ee
+		summarizeBy: none
+		sourceColumn: us_revenue_gdp_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ScenarioSummary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\scenario_summary.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"scenario", type text}, {"model", type text}, {"us_welfare_pct", type number}, {"us_cpi_pct", type number}, {"us_imports_gdp_pct", type number}, {"us_employment_pct", type number}, {"us_revenue_gdp_pct", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

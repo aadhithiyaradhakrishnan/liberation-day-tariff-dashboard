@@ -1,0 +1,125 @@
+table WelfareResults
+	lineageTag: e527ec06-d1c9-483d-8341-f5d17c7512f3
+
+	column iso3
+		dataType: string
+		lineageTag: 222604f4-100f-467d-8f87-518b56f240b4
+		summarizeBy: none
+		sourceColumn: iso3
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_name
+		dataType: string
+		lineageTag: 5534703c-8755-4892-bfcd-aacb842bf7ab
+		summarizeBy: none
+		sourceColumn: country_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column scenario
+		dataType: string
+		lineageTag: cb0c146c-af2a-40ef-afa4-171b19a69906
+		summarizeBy: none
+		sourceColumn: scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column model
+		dataType: string
+		lineageTag: 3ab24e0f-4c10-4433-a5f1-e5bc7daf7d76
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column welfare_pct
+		dataType: double
+		lineageTag: 088e3553-c6f2-4ca1-8ad8-6f5d3f54a90e
+		summarizeBy: none
+		sourceColumn: welfare_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column trade_deficit_pct
+		dataType: double
+		lineageTag: b464bc84-d6c9-4332-a51b-52a5893cb543
+		summarizeBy: none
+		sourceColumn: trade_deficit_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column exports_gdp_pct
+		dataType: double
+		lineageTag: 2eccfcb4-8d10-464e-99d9-c54715fb9308
+		summarizeBy: none
+		sourceColumn: exports_gdp_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column imports_gdp_pct
+		dataType: double
+		lineageTag: 8103353f-ce67-4494-9f88-96ab9535e243
+		summarizeBy: none
+		sourceColumn: imports_gdp_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column employment_pct
+		dataType: double
+		lineageTag: 5431f0f4-f320-4133-83e8-9e36c835add7
+		summarizeBy: none
+		sourceColumn: employment_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cpi_pct
+		dataType: double
+		lineageTag: 8848cb87-206f-4af0-97d7-862e74711e75
+		summarizeBy: none
+		sourceColumn: cpi_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column revenue_gdp_pct
+		dataType: double
+		lineageTag: 5d70a71f-f750-4b91-9cd9-0671388a74a6
+		summarizeBy: none
+		sourceColumn: revenue_gdp_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reliability
+		dataType: string
+		lineageTag: 1c1b77ca-be40-4434-a791-3fffd8b459cb
+		summarizeBy: none
+		sourceColumn: reliability
+
+		annotation SummarizationSetBy = Automatic
+
+	partition WelfareResults = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\welfare_results.csv"),[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"iso3", type text}, {"country_name", type text}, {"scenario", type text}, {"model", type text}, {"welfare_pct", type number}, {"trade_deficit_pct", type number}, {"exports_gdp_pct", type number}, {"imports_gdp_pct", type number}, {"employment_pct", type number}, {"cpi_pct", type number}, {"revenue_gdp_pct", type number}, {"reliability", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

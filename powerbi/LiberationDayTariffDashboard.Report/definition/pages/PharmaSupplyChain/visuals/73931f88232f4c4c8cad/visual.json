@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "73931f88232f4c4c8cad",
+  "position": {
+    "x": 40,
+    "y": 40,
+    "z": 0,
+    "height": 320,
+    "width": 580,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PharmaCountryExposure"
+                    }
+                  },
+                  "Property": "country"
+                }
+              },
+              "queryRef": "PharmaCountryExposure.country",
+              "nativeQueryRef": "country",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PharmaCountryExposure"
+                        }
+                      },
+                      "Property": "import_share_pct"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(PharmaCountryExposure.import_share_pct)",
+              "nativeQueryRef": "Sum of import_share_pct"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2024 Import Share by Country'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

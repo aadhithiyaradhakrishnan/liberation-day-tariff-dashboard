@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "79ba1807639f43fb833e",
+  "position": {
+    "x": 320,
+    "y": 40,
+    "z": 0,
+    "height": 640,
+    "width": 920,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WelfareResults"
+                    }
+                  },
+                  "Property": "country_name"
+                }
+              },
+              "queryRef": "WelfareResults.country_name",
+              "nativeQueryRef": "country_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WelfareResults"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "WelfareResults.model",
+              "nativeQueryRef": "model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WelfareResults"
+                    }
+                  },
+                  "Property": "welfare_pct"
+                }
+              },
+              "queryRef": "WelfareResults.welfare_pct",
+              "nativeQueryRef": "welfare_pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WelfareResults"
+                    }
+                  },
+                  "Property": "cpi_pct"
+                }
+              },
+              "queryRef": "WelfareResults.cpi_pct",
+              "nativeQueryRef": "cpi_pct"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Welfare & CPI Impact by Country'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

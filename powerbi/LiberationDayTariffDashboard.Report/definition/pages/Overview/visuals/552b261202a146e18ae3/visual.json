@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "552b261202a146e18ae3",
+  "position": {
+    "x": 640,
+    "y": 40,
+    "z": 0,
+    "height": 140,
+    "width": 280,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ScenarioSummary"
+                    }
+                  },
+                  "Property": "USImportsGDPNoRetal"
+                }
+              },
+              "queryRef": "ScenarioSummary.USImportsGDPNoRetal",
+              "nativeQueryRef": "USImportsGDPNoRetal"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'US Imports/GDP % (No Retaliation)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

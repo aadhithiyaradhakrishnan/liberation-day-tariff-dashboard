@@ -1,0 +1,41 @@
+table SectorSummary
+	lineageTag: 5b642385-7500-4d80-9b90-42ada8d672a4
+
+	column sector
+		dataType: string
+		lineageTag: e75b1380-9987-475a-8160-86baf8612848
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric
+		dataType: string
+		lineageTag: a93b7b3d-6a95-4d74-9c8f-24452db9730e
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: double
+		lineageTag: e78d5701-fc43-4025-a168-7039ecc8ceba
+		summarizeBy: none
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition SectorSummary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\sector_summary.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"sector", type text}, {"metric", type text}, {"value", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
