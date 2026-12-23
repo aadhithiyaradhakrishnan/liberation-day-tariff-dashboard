@@ -118,8 +118,8 @@ code_python/
 **Trade-weighted Liberation Day tariff:** 21.28%
 
 Key findings:
-- Ireland is the top single supplier (~20% share) with a 10% tariff
-- Supply base is highly concentrated (HHI > 2500) — supply chain is fragile
+- Ireland is the top single supplier (26% of 2024 imports) with a 20% tariff
+- Supply base is not highly concentrated (HHI ≈ 1,047), but the top five countries supply 56.5% of imports
 - Modeled drug-price pressure: +2.47% (production-cost pass-through route) to +10.34% (import-dependence pass-through route)
 - Implied import volume response ≈ -40% at elasticity 2.3
 - Burden is highly regressive: the poorest income quintile bears ~7× the cost (as % of income) of the richest

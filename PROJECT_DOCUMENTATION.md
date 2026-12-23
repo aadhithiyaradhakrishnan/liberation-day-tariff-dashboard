@@ -89,7 +89,7 @@ These are analyses the original paper does *not* do — decomposing the aggregat
 ### Pharmaceuticals (`sector_pharma.py`, `pharma1_*` scripts)
 - **Data source:** USITC DataWeb import data (`data/Pharma1.xlsx`, HTS codes 3002/3003/3004) — this is the authoritative pharma source for this project (a separate `pharma_bilateral_trade.xlsx` UN Comtrade file exists but is **not** used, per prior project decision).
 - 2024 US pharma imports: $210.8B; trade-weighted Liberation Day tariff: 21.28%.
-- Findings: Ireland is the top single supplier (~20% share, 10% tariff); supply base is highly concentrated (HHI > 2500); modeled drug-price pressure ranges +2.47% to +10.34% depending on route (production cost pass-through vs. import-dependence pass-through); implied import volume response ≈ -40% at elasticity 2.3; burden is regressive — the poorest income quintile bears ~7× the cost (as % of income) of the richest.
+- Findings: Ireland is the top single supplier (26% of 2024 imports, 20% tariff); supply base is not highly concentrated (HHI ≈ 1,047), but the top five countries supply 56.5% of imports; modeled drug-price pressure ranges +2.47% to +10.34% depending on route (production cost pass-through vs. import-dependence pass-through); implied import volume response ≈ -40% at elasticity 2.3; burden is regressive — the poorest income quintile bears ~7× the cost (as % of income) of the richest.
 
 ### Retail & consumer prices (`sector_retail.py`, `retail_consumer_deep_analysis.py`)
 - **Data sources:** illustrative retail product prices (999 SKUs, 5 categories), Cavallo et al. daily price indices (US/Canada/Mexico/China), and — added later — official BLS CPI series through May 2026 for a "did the model's prediction actually happen?" reality check.

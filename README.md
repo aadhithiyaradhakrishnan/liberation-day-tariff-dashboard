@@ -55,7 +55,7 @@ Output tables/figures/npz  ◄────────────────�
 **Pharmaceuticals (supply chain analysis)**
 - **Data source: `data/Pharma1.xlsx`** — USITC DataWeb import data, HTS codes 3002/3003/3004 (the authoritative pharma source for this project)
 - 2024 US pharma imports: $210.8B; trade-weighted Liberation Day tariff: 21.28%
-- Ireland is the top single supplier (~20% share, 10% tariff); supply base is highly concentrated (HHI > 2500)
+- Ireland is the top single supplier (26% of 2024 imports, 20% tariff); supply base is not highly concentrated (HHI ≈ 1,047), but the top five countries supply 56.5% of imports
 - Modeled drug-price pressure: +2.47% to +10.34% depending on pass-through route
 - Implied import volume response ≈ -40% at elasticity 2.3
 - Burden is regressive — poorest income quintile bears ~7× the cost (as % of income) of the richest

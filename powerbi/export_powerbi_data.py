@@ -147,6 +147,31 @@ def export_scenario_summary():
     print(f"scenario_summary.csv: {len(df)} rows -> {out_path}")
 
 
+def pharma_kpis(io_multiplier):
+    """Pharma KPIs from the USITC data (Pharma1.xlsx, HTS 3002-3004, 2024).
+
+    sector_pharma_results.npz is built from the older pharma_bilateral_trade
+    file, which this project does not use, so only its IO multiplier is taken.
+    """
+    df = pd.read_csv(os.path.join(OUT_NPZ, "pharma1_country_exposure_2024.csv"))
+    value = df["import_value_usd"]
+    matched = df["tariff_pct"].notna()
+    tariff = (value * df["tariff_pct"])[matched].sum() / value[matched].sum()
+    pass_through, elasticity = 0.88, 2.3  # same as pharma1_analysis.js
+    input_share, import_dependence = 0.1236, 0.5174
+    kpis = {
+        "Trade-weighted effective tariff (%)": tariff,
+        "IO multiplier": io_multiplier,
+        "Price pressure, input-cost route (%)": tariff * input_share * pass_through * io_multiplier,
+        "Price pressure, import route (%)": tariff * import_dependence * pass_through * io_multiplier,
+        "Import volume change, no retal (%)": -elasticity * tariff / (1 + tariff / 100),
+        "HHI pre-tariff": ((value / value.sum() * 100) ** 2).sum(),
+        "HHI post-tariff": (df["post_tariff_share_pct"] ** 2).sum(),
+        "Number of suppliers": float((value > 0).sum()),
+    }
+    return [{"sector": "Pharma", "metric": k, "value": v} for k, v in kpis.items()]
+
+
 def export_sector_summary():
     """Single-row-per-sector KPI table (manufacturing / pharma / retail scalars)."""
     mfg = np.load(os.path.join(OUT_NPZ, "sector_manufacturing_results.npz"), allow_pickle=True)
@@ -168,14 +193,7 @@ def export_sector_summary():
         {"sector": "Manufacturing", "metric": "Total gross output ($T)", "value": s(mfg_naics, "total_mfg_go", 1e-6)},
         {"sector": "Manufacturing", "metric": "NAICS sectors covered", "value": s(mfg_naics, "n_naics_sectors")},
 
-        {"sector": "Pharma", "metric": "Trade-weighted effective tariff (%)", "value": s(pharma, "tau_pharma_eff", 100)},
-        {"sector": "Pharma", "metric": "IO multiplier", "value": s(pharma, "io_multiplier")},
-        {"sector": "Pharma", "metric": "Price pressure, no retaliation (%)", "value": s(pharma, "price_noretal")},
-        {"sector": "Pharma", "metric": "Price pressure, with retaliation (%)", "value": s(pharma, "price_retal")},
-        {"sector": "Pharma", "metric": "Import volume change, no retal (%)", "value": s(pharma, "import_chg_noretal")},
-        {"sector": "Pharma", "metric": "HHI pre-tariff", "value": s(pharma, "hhi_pre")},
-        {"sector": "Pharma", "metric": "HHI post-tariff", "value": s(pharma, "hhi_post")},
-        {"sector": "Pharma", "metric": "Number of suppliers", "value": s(pharma, "n_suppliers")},
+        *pharma_kpis(s(pharma, "io_multiplier")),
 
         {"sector": "Retail", "metric": "GE CPI, no retaliation (%)", "value": s(retail, "ge_cpi_noretal")},
         {"sector": "Retail", "metric": "GE CPI, with retaliation (%)", "value": s(retail, "ge_cpi_retal")},
